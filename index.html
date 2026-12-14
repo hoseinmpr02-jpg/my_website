@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="Untitled-1.jpg">
+    <title>janane | چت تصویری</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0b1020;
+            color: white;
+            font-family: Tahoma, sans-serif;
+            text-align: center;
+        }
+
+        header {
+            padding: 20px;
+            color: #a99aff;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        h2 {
+            margin-top: 10px;
+        }
+
+        .description {
+            color: #b9c2d5;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .videos {
+            display: flex;
+            gap: 15px;
+            max-width: 900px;
+            margin: 25px auto;
+        }
+
+        .video-box {
+            flex: 1;
+            min-width: 0;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #38365f;
+            border-radius: 18px;
+            background: #171e32;
+        }
+
+        video {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #myVideo {
+            transform: scaleX(-1);
+        }
+
+        .placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #c4cbe0;
+            padding: 15px;
+            line-height: 1.8;
+        }
+
+        .placeholder .emoji {
+            font-size: 40px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px auto;
+        }
+
+        button {
+            padding: 13px 18px;
+            border: 0;
+            border-radius: 10px;
+            background: #7558ff;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button.secondary {
+            background: #27324a;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #status {
+            color: #a99aff;
+            margin: 18px;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .chat {
+            max-width: 600px;
+            margin: 25px auto;
+            padding: 18px;
+            border: 1px solid #303953;
+            border-radius: 15px;
+            background: #141c2e;
+        }
+
+        #messages {
+            height: 120px;
+            overflow-y: auto;
+            text-align: right;
+            background: #0b1020;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            background: #30265d;
+            padding: 9px;
+            margin: 6px 0;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .chat form {
+            display: flex;
+            gap: 8px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border-radius: 9px;
+            border: 1px solid #303953;
+            background: #0b1020;
+            color: white;
+        }
+
+        footer {
+            color: #8d9ab3;
+            font-size: 12px;
+            line-height: 2;
+            margin: 25px auto;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            header {
+                font-size: 24px;
+            }
+
+            .videos {
+                flex-direction: column;
+            }
+
+            .video-box {
+                flex: auto;
+                height: 240px;
+            }
+
+            button {
+                padding: 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>🌍 janane</header>
+
+    <h2>meet the spaceman👽👽</h2>
+
+    <p class="description">
+       Put on makeup to scare even the most fearsome of people😱
+        <br>
+Turn on the camera and get ready for excitement👽    </p>
+
+    <div class="videos">
+
+        <div class="video-box">
+            <div class="placeholder" id="otherPlaceholder">
+                <span class="emoji">🌍</span>
+                <strong>Opposite party</strong>
+                <span>He didn't come to scare you👽</span>
+            </div>
+
+            <video id="otherVideo" autoplay playsinline></video>
+        </div>
+
+        <div class="video-box">
+            <div class="placeholder" id="myPlaceholder">
+                <span class="emoji">📷</span>
+                <strong> Your pictures</strong>
+                <span>Show camera</span>
+            </div>
+
+            <video id="myVideo" autoplay muted playsinline></video>
+        </div>
+
+    </div>
+
+    <div class="controls">
+
+        <button id="cameraButton">
+Turn on the camera📷
+        </button>
+
+        <button class="secondary" id="micButton" disabled>
+            🎙️   Turn on the microphone
+        </button>
+
+        <button class="secondary" id="nextButton" disabled>
+            🔄  Next person
+        </button>
+
+    </div>
+
+    <p id="status">Status: Ready to start</p>
+
+    <section class="chat">
+
+        <h3>💬  Text chat</h3>
+
+        <div id="messages">
+            <p> !Welcome to janane👽</p>
+        </div>
+
+        <form id="chatForm">
+            <input
+                id="messageInput"
+                type="text"
+                maxlength="500"
+                placeholder="Write the message...."
+                autocomplete="off"
+            >
+
+            <button type="submit">Send</button>
+        </form>
+
+    </section>
+
+    <footer>
+       To stay safe, do not share your personal information with unknown people.
+    </footer>
+
+    <script>
+        const myVideo = document.getElementById("myVideo");
+        const cameraButton = document.getElementById("cameraButton");
+        const micButton = document.getElementById("micButton");
+        const nextButton = document.getElementById("nextButton");
+        const status = document.getElementById("status");
+
+        let stream = null;
+        let cameraOn = false;
+        let micOn = false;
+
+        async function startCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: true,
+                    audio: true
+                });
+
+                myVideo.srcObject = stream;
+                myVideo.style.display = "block";
+
+                document.getElementById(
+                    "myPlaceholder"
+                ).style.display = "none";
+
+                cameraOn = true;
+                micOn = true;
+
+                cameraButton.textContent = "Camera shutdown📷";
+                micButton.textContent = "Microphone muting🎙️ ";
+                micButton.disabled = false;
+                nextButton.disabled = false;
+
+                status.textContent =
+                    "Camera is on! Your preview is ready.";
+
+            } catch (error) {
+                status.textContent =
+                    "Unable to access camera. Check access permission.";
+            }
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+
+            myVideo.srcObject = null;
+            myVideo.style.display = "none";
+
+            document.getElementById(
+                "myPlaceholder"
+            ).style.display = "flex";
+
+            cameraOn = false;
+            micOn = false;
+
+            cameraButton.textContent = "📷   Turn on the camera";
+            micButton.textContent = "🎙️Turn on the microphone   ";
+
+            micButton.disabled = true;
+            nextButton.disabled = true;
+
+            status.textContent = "The microphone is muted. ";
+        }
+
+        cameraButton.addEventListener("click", () => {
+            if (cameraOn) {
+                stopCamera();
+            }else {
+                startCamera();
+            }
+        });
+
+        micButton.addEventListener("click", () => {
+            if (!stream) return;
+
+            micOn = !micOn;
+
+            stream.getAudioTracks().forEach(track => {
+                track.enabled = micOn;
+            });
+
+            micButton.textContent = micOn
+                ? "🎙️ The camera turned off "
+                : " 🎙️The microphone is on.";
+
+            status.textContent = micOn
+                ? "The microphone is on."
+                : "The microphone is muted.";
+        });
+
+        nextButton.addEventListener("click", () => {
+            status.textContent =
+                "To connect to the next person, a video chat server must be set up.";
+        });
+
+        document.getElementById("chatForm").addEventListener(
+            "submit",
+            function(event) {
+                event.preventDefault();
+
+                const input = document.getElementById("messageInput");
+                const text = input.value.trim();
+
+                if (!text) return;
+
+                const message = document.createElement("div");
+                message.className = "message";
+                message.textContent = text;
+
+                document.getElementById("messages").appendChild(message);
+
+                input.value = "";
+
+                const messages = document.getElementById("messages");
+                messages.scrollTop = messages.scrollHeight;
+            }
+        );
+    </script>
+
+</body>
+</html>
